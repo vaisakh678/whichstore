@@ -1,0 +1,98 @@
+{
+  "name": "whichstore",
+  "version": "0.0.0",
+  "description": "One \"Get the app\" button that sends every visitor to the right app store. Framework-agnostic, with React, Vue, Angular and Web Component bindings.",
+  "license": "MIT",
+  "author": "vaisakh678",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaisakh678/whichstore.git"
+  },
+  "homepage": "https://github.com/vaisakh678/whichstore#readme",
+  "bugs": "https://github.com/vaisakh678/whichstore/issues",
+  "keywords": [
+    "app-store",
+    "google-play",
+    "smart-link",
+    "get-app",
+    "download-button",
+    "react",
+    "vue",
+    "angular",
+    "web-component"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/core/index.cjs",
+  "module": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.cjs"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "import": "./dist/element/index.js",
+      "require": "./dist/element/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js",
+      "require": "./dist/vue/index.cjs"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "import": "./dist/angular/index.js",
+      "require": "./dist/angular/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "demo": "pnpm build && npx --yes serve ."
+  },
+  "peerDependencies": {
+    "@angular/core": ">=16",
+    "react": ">=17",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.4",
+    "@types/react": "^19.3.4",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}
