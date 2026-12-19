@@ -64,6 +64,18 @@ export interface OpenStoreOptions extends ResolveOptions {
   nativeScheme?: 'in-app' | 'always' | 'never';
 }
 
+export interface StoreHrefOptions extends OpenStoreOptions {
+  /** Skip in-app browser detection and use this value (`null` = regular browser). */
+  inAppBrowser?: InAppBrowser | null;
+}
+
+export interface StoreHref extends ResolvedStore {
+  /** The value for a link's `href`: `url`, or its native-scheme form in in-app browsers. */
+  href: string;
+  /** The in-app browser the page is open in, or `null`. */
+  inAppBrowser: InAppBrowser | null;
+}
+
 export interface AppStoreUrlOptions {
   /** Two-letter storefront country code, e.g. `'us'`, `'in'`. */
   country?: string;
