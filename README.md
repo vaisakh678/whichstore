@@ -16,6 +16,42 @@ Framework-agnostic core, with bindings for **React**, **Vue**, **Angular** and a
 | `whichstore/vue` | Vue component + composable |
 | `whichstore/angular` | Angular directive |
 
+## Usage
+
+### Core (any framework, or none)
+
+```ts
+import { getStoreHref, openStore, appStoreUrl, playStoreUrl } from 'whichstore';
+
+const links = {
+  ios: appStoreUrl('6822544316'),
+  android: playStoreUrl('com.example.app'),
+  fallback: 'https://example.com',
+};
+
+openStore(links);                 // redirect now
+const { href } = getStoreHref(links); // or set it on your own link
+```
+
+### React (18+)
+
+```tsx
+import { StoreLink, useStoreLink } from 'whichstore/react';
+
+<StoreLink links={links} className="btn">Get the app</StoreLink>
+
+// platform-specific label
+<StoreLink links={links}>
+  {({ platform }) => (platform === 'android' ? 'Get it on Google Play' : 'Download on the App Store')}
+</StoreLink>
+
+// your own component
+const { href } = useStoreLink(links);
+<Button as="a" href={href}>Get the app</Button>
+```
+
+Server-rendered pages (Next.js, Remix…) render the `fallback` link, then switch to the visitor's store after hydration, with no mismatch warnings.
+
 ## Development
 
 ```bash
